@@ -1028,4 +1028,70 @@ body {
   .rsvp-card, .wishes-card {
     padding: 20px;
   }
+  
+  /* Mobile Bottom Navigation Styles */
+  .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 56px;
+    background-color: rgba(18, 18, 18, 0.98);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 998;
+    justify-content: space-around;
+    align-items: center;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-sizing: content-box;
+  }
+  
+  .mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-light-gray);
+    text-decoration: none;
+    font-size: 0.7rem;
+    font-weight: 500;
+    gap: 3px;
+    flex: 1;
+    height: 100%;
+    transition: color 0.2s;
+  }
+  
+  .mobile-nav-item i {
+    font-size: 1.15rem;
+    transition: transform 0.2s;
+  }
+  
+  .mobile-nav-item:hover, .mobile-nav-item.active {
+    color: var(--color-white);
+  }
+  
+  .mobile-nav-item.active i {
+    color: var(--color-netflix-red);
+    transform: scale(1.05);
+  }
+
+  body {
+    padding-bottom: 70px; /* Space for bottom nav */
+  }
+
+  .btn-music {
+    bottom: 80px; /* Prevent overlapping bottom nav */
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
 }
+
+/* Hide bottom nav on desktop */
+.mobile-bottom-nav {
+  display: none;
+}
+

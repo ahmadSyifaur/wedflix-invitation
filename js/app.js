@@ -54,6 +54,12 @@ document.addEventListener('DOMContentLoaded', () => {
           top: targetPosition,
           behavior: 'smooth'
         });
+
+        // Toggle active class for mobile bottom navigation items
+        if (button.classList.contains('mobile-nav-item')) {
+          document.querySelectorAll('.mobile-nav-item').forEach(item => item.classList.remove('active'));
+          button.classList.add('active');
+        }
       }
     });
   });
@@ -171,21 +177,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     try {
-      // POST RSVP data
-      const response = await fetch(CONFIG.GOOGLE_SCRIPT_URL, {
+      // POST RSVP data using no-cors to avoid preflight blocks
+      await fetch(CONFIG.GOOGLE_SCRIPT_URL, {
         method: 'POST',
-        mode: 'no-cors', // standard workaround for Google Script Web App CORS redirect
+        mode: 'no-cors',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(rsvpData)
       });
 
-      // Since mode is no-cors, we won't be able to read the response object, but we assume success if no error is thrown
+      // Show success (under no-cors we assume it's successful if fetch doesn't throw)
       showStatus('RSVP Anda berhasil dikirim!', 'success');
       rsvpForm.reset();
       
-      // Reload wishes wall (give a small timeout for Google Sheets to write)
+      // Reload wishes
       setTimeout(loadWishes, 1500);
 
     } catch (err) {

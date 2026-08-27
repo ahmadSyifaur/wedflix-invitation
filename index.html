@@ -50,7 +50,8 @@
                 </div>
             </div>
             
-            <button class="btn-manage">Kelola Profil Undangan</button>
+            <a href="dashboard.html" class="btn-manage" style="text-decoration: none; display: inline-block;">Kelola Profil Undangan</a>
+
         </div>
     </div>
 
@@ -83,8 +84,9 @@
         <section id="hero" class="hero-banner">
             <!-- Background Prewed Video Loop -->
             <div class="video-background-container">
-                <!-- Replace with actual prewedding video embed or loop MP4 if available -->
-                <iframe class="video-bg" src="https://www.youtube.com/embed/ScMzIvxBSi4?autoplay=1&mute=1&controls=0&loop=1&playlist=ScMzIvxBSi4&showinfo=0&rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                <video class="video-bg" autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;">
+                    <source src="images/tumbnail.mp4" type="video/mp4">
+                </video>
                 <div class="video-overlay"></div>
             </div>
 
@@ -342,6 +344,31 @@
         </footer>
 
     </main>
+
+    <!-- Mobile Bottom Navigation Bar (Visible on mobile/Safari only) -->
+    <nav class="mobile-bottom-nav">
+        <a href="#" class="mobile-nav-item active scroll-to" data-target="#hero">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="mobile-nav-item scroll-to" data-target="#mempelai">
+            <i class="fa-solid fa-user-friends"></i>
+            <span>Mempelai</span>
+        </a>
+        <a href="#" class="mobile-nav-item scroll-to" data-target="#acara">
+            <i class="fa-solid fa-calendar-day"></i>
+            <span>Acara</span>
+        </a>
+        <a href="#" class="mobile-nav-item scroll-to" data-target="#galeri">
+            <i class="fa-solid fa-photo-film"></i>
+            <span>Album</span>
+        </a>
+        <a href="#" class="mobile-nav-item scroll-to" data-target="#rsvp">
+            <i class="fa-solid fa-ticket"></i>
+            <span>RSVP</span>
+        </a>
+    </nav>
+
 
     <!-- Custom JS -->
     <script src="js/config.js"></script>

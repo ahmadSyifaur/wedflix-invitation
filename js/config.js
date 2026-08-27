@@ -2,14 +2,14 @@
 const CONFIG = {
   // Masukkan URL Web App Google Apps Script Anda setelah dideploy di sini
   // Contoh: "https://script.google.com/macros/s/AKfycb...xxxxx/exec"
-  GOOGLE_SCRIPT_URL: "",
+  GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwNP7NbqWk9XsNJo3M5_8OI6LVTbsLuUEDfbVCJqCuJHKk9fZn_kTrMlC4Wq6sLtO6rRA/exec",
 
   // PIN untuk mengakses Dashboard Admin (dashboard.html)
   // Ubah sesuai keinginan Anda.
   DASHBOARD_PIN: "123456",
 
   // Detail Mempelai & Acara (Opsional untuk mempermudah kustomisasi konten)
-  WEDDING_DATE: "2026-10-18T10:00:00", // Format: YYYY-MM-DDTHH:mm:ss
+  WEDDING_DATE: "2026-12-19T08:00:00", // Format: YYYY-MM-DDTHH:mm:ss
 };
 
 /* =========================================================================
@@ -39,8 +39,7 @@ const CONFIG = {
         }
         
         return ContentService.createTextOutput(JSON.stringify(rows))
-          .setMimeType(ContentService.MimeType.JSON)
-          .setHeader("Access-Control-Allow-Origin", "*");
+          .setMimeType(ContentService.MimeType.JSON);
       }
 
       function doPost(e) {
@@ -57,13 +56,11 @@ const CONFIG = {
           sheet.appendRow([timestamp, nama, kehadiran, jumlahTamu, ucapan]);
           
           return ContentService.createTextOutput(JSON.stringify({ status: "success", message: "RSVP berhasil disimpan!" }))
-            .setMimeType(ContentService.MimeType.JSON)
-            .setHeader("Access-Control-Allow-Origin", "*");
+            .setMimeType(ContentService.MimeType.JSON);
             
         } catch (error) {
           return ContentService.createTextOutput(JSON.stringify({ status: "error", message: error.toString() }))
-            .setMimeType(ContentService.MimeType.JSON)
-            .setHeader("Access-Control-Allow-Origin", "*");
+            .setMimeType(ContentService.MimeType.JSON);
         }
       }
       ```
