@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix - The Wedding of Romeo & Juliet</title>
+    
+    <!-- Google Fonts (Netflix-like typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Netflix+Sans:wght@300;400;700&family=Work+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Cover / Netflix Profile Selection -->
+    <div id="cover" class="cover-overlay">
+        <div class="profile-selection text-center">
+            <h1 class="netflix-logo">WEDFLIX</h1>
+            <h2 class="profile-title">Siapa yang menghadiri?</h2>
+            
+            <div class="profile-grid">
+                <!-- Guest Profile -->
+                <div class="profile-card" id="btn-open">
+                    <div class="profile-avatar guest-avatar">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <span class="profile-name" id="guest-name">Tamu VIP</span>
+                </div>
+                
+                <!-- Groom Profile -->
+                <div class="profile-card profile-preview">
+                    <div class="profile-avatar groom-avatar">
+                        <img src="images/romeo.jpg" alt="Romeo">
+                    </div>
+                    <span class="profile-name">Romeo (Groom)</span>
+                </div>
+
+                <!-- Bride Profile -->
+                <div class="profile-card profile-preview">
+                    <div class="profile-avatar bride-avatar">
+                        <img src="images/juliet.jpg" alt="Juliet">
+                    </div>
+                    <span class="profile-name">Juliet (Bride)</span>
+                </div>
+            </div>
+            
+            <button class="btn-manage">Kelola Profil Undangan</button>
+        </div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop>
+      <source src="music/backsound.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Audio Control Button -->
+    <button id="btn-music" class="btn-music paused" style="display: none;">
+        <i class="fa-solid fa-music"></i>
+    </button>
+
+    <!-- Main Content Wrapper (Hidden initially for smooth reveal) -->
+    <main id="main-content">
+        
+        <!-- Navbar -->
+        <nav class="netflix-nav">
+            <div class="nav-left">
+                <span class="logo">WEDFLIX</span>
+                <span class="nav-link active">Home</span>
+                <span class="nav-link scroll-to" data-target="#acara">Acara</span>
+                <span class="nav-link scroll-to" data-target="#mempelai">Mempelai</span>
+                <span class="nav-link scroll-to" data-target="#galeri">Album</span>
+                <span class="nav-link scroll-to" data-target="#rsvp">Daftar Kehadiran</span>
+            </div>
+        </nav>
+
+        <!-- Netflix Hero Banner Section -->
+        <section id="hero" class="hero-banner">
+            <!-- Background Prewed Video Loop -->
+            <div class="video-background-container">
+                <!-- Replace with actual prewedding video embed or loop MP4 if available -->
+                <iframe class="video-bg" src="https://www.youtube.com/embed/ScMzIvxBSi4?autoplay=1&mute=1&controls=0&loop=1&playlist=ScMzIvxBSi4&showinfo=0&rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                <div class="video-overlay"></div>
+            </div>
+
+            <div class="banner-content">
+                <div class="badge-series"><i class="fa-solid fa-crown"></i> WEDFLIX ORIGINAL</div>
+                <h1 class="banner-title">Romeo & Juliet: The Wedding</h1>
+                
+                <div class="banner-meta">
+                    <span class="meta-match">99% Match</span>
+                    <span class="meta-year">2026</span>
+                    <span class="meta-rating">SU (Semua Umur)</span>
+                    <span class="meta-seasons">1 Season</span>
+                    <span class="meta-hd">HD</span>
+                </div>
+
+                <p class="banner-description">
+                    Sebuah kisah cinta epik yang akhirnya berlabuh di pelaminan. Romeo Montague & Juliet Capulet mengundang Anda untuk menyaksikan janji suci mereka dalam serial pernikahan musim gugur terindah tahun ini.
+                </p>
+
+                <div class="banner-buttons">
+                    <button class="btn-netflix-play scroll-to" data-target="#acara">
+                        <i class="fa-solid fa-play"></i> Mulai Menonton
+                    </button>
+                    <button class="btn-netflix-info scroll-to" data-target="#mempelai">
+                        <i class="fa-solid fa-circle-info"></i> Info Selengkapnya
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Gradient bottom edge of banner -->
+            <div class="banner-fade-bottom"></div>
+        </section>
+
+        <!-- Ayat / Kutipan Section -->
+        <section class="quote-section container text-center">
+            <div class="card quote-card">
+                <p class="quote-tag">"SEEKING SOULMATES"</p>
+                <p class="quote-text">
+                    "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang."
+                </p>
+                <p class="quote-author">QS. Ar-Rum: 21</p>
+            </div>
+        </section>
+
+        <!-- Mempelai / Cast & Crew Section -->
+        <section id="mempelai" class="couple-section container">
+            <div class="section-title">
+                <h2>Cast &amp; Pemain Utama</h2>
+                <div class="divider"></div>
+            </div>
+            
+            <div class="couple-grid">
+                <!-- Groom (Pria) -->
+                <div class="couple-card">
+                    <div class="avatar-container">
+                        <img src="images/romeo.jpg" alt="Romeo" class="avatar">
+                    </div>
+                    <h3>Romeo Montague, S.T.</h3>
+                    <p class="role-badge">Pemeran Utama Pria</p>
+                    <p class="parents">Putra pertama dari Bpk. Lord Montague &amp; Ibu Lady Montague</p>
+                </div>
+
+                <!-- Bride (Wanita) -->
+                <div class="couple-card">
+                    <div class="avatar-container">
+                        <img src="images/juliet.jpg" alt="Juliet" class="avatar">
+                    </div>
+                    <h3>Juliet Capulet, S.Ak.</h3>
+                    <p class="role-badge">Pemeran Utama Wanita</p>
+                    <p class="parents">Putri kedua dari Bpk. Lord Capulet &amp; Ibu Lady Capulet</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Acara / Episodes Section -->
+        <section id="acara" class="event-section container">
+            <div class="section-title">
+                <h2>Episode Spesial (Acara Pernikahan)</h2>
+                <div class="divider"></div>
+            </div>
+
+            <!-- Countdown Timer Release Banner -->
+            <div class="release-banner">
+                <div class="release-text">
+                    <i class="fa-regular fa-bell"></i> Coming Soon: Tayang Perdana dalam
+                </div>
+                <div id="countdown" class="countdown-container">
+                    <div class="countdown-item">
+                        <span id="days">00</span> Hari
+                    </div>
+                    <div class="countdown-item">
+                        <span id="hours">00</span> Jam
+                    </div>
+                    <div class="countdown-item">
+                        <span id="minutes">00</span> Menit
+                    </div>
+                    <div class="countdown-item">
+                        <span id="seconds">00</span> Detik
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Episodes Layout -->
+            <div class="episodes-list">
+                <!-- Episode 1: Akad -->
+                <div class="episode-row">
+                    <div class="episode-num">1</div>
+                    <div class="episode-thumbnail">
+                        <img src="images/akad.jpg" alt="Akad Nikah">
+                        <div class="play-overlay"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="episode-details">
+                        <div class="episode-header">
+                            <h3>Episode 1: Akad Nikah (Janji Suci)</h3>
+                            <span class="episode-duration">120 Mins</span>
+                        </div>
+                        <p class="episode-desc">
+                            Momen sakral pengucapan ijab kabul janji suci pernikahan antara Romeo &amp; Juliet. Diselenggarakan pada hari Minggu, 18 Oktober 2026, pukul 08.00 - 10.00 WIB.
+                        </p>
+                        <div class="episode-location">
+                            <i class="fa-solid fa-location-dot"></i> Gedung Asmara Mulia, Jl. Candra Kirana No. 12, Jakarta Pusat
+                        </div>
+                        <a href="https://maps.google.com" target="_blank" class="btn-netflix-action">
+                            <i class="fa-solid fa-location-arrow"></i> Petunjuk Arah
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Episode 2: Resepsi -->
+                <div class="episode-row">
+                    <div class="episode-num">2</div>
+                    <div class="episode-thumbnail">
+                        <img src="images/resepsi.jpg" alt="Resepsi">
+                        <div class="play-overlay"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="episode-details">
+                        <div class="episode-header">
+                            <h3>Episode 2: Perayaan &amp; Resepsi</h3>
+                            <span class="episode-duration">180 Mins</span>
+                        </div>
+                        <p class="episode-desc">
+                            Perayaan cinta bersama seluruh sahabat dan keluarga besar dengan suguhan makan malam serta hiburan musik romantis. Diselenggarakan pada hari Minggu, 18 Oktober 2026, pukul 11.00 - 14.00 WIB.
+                        </p>
+                        <div class="episode-location">
+                            <i class="fa-solid fa-location-dot"></i> Gedung Asmara Mulia, Jl. Candra Kirana No. 12, Jakarta Pusat
+                        </div>
+                        <a href="https://maps.google.com" target="_blank" class="btn-netflix-action">
+                            <i class="fa-solid fa-location-arrow"></i> Petunjuk Arah
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeri / More Like This Section -->
+        <section id="galeri" class="gallery-section container">
+            <div class="section-title">
+                <h2>Lebih Banyak Seperti Ini (Galeri Prewed)</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-card">
+                    <img src="images/prewed1.jpg" alt="Prewed 1">
+                </div>
+                <div class="gallery-card">
+                    <img src="images/prewed2.jpg" alt="Prewed 2">
+                </div>
+                <div class="gallery-card">
+                    <img src="images/prewed3.jpg" alt="Prewed 3">
+                </div>
+                <div class="gallery-card">
+                    <img src="images/prewed4.jpg" alt="Prewed 4">
+                </div>
+                <div class="gallery-card">
+                    <img src="images/prewed5.jpg" alt="Prewed 5">
+                </div>
+                <div class="gallery-card">
+                    <img src="images/prewed6.jpg" alt="Prewed 6">
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP & Wishes / Subscription Plan Section -->
+        <section id="rsvp" class="rsvp-section container">
+            <div class="section-title">
+                <h2>Berlangganan Kehadiran (Konfirmasi RSVP)</h2>
+                <p class="section-subtitle">Siap menyaksikan serial cinta ini secara langsung? Bergabunglah sebagai tamu undangan kami.</p>
+                <div class="divider"></div>
+            </div>
+
+            <div class="rsvp-grid">
+                <!-- Netflix Style Registration Box -->
+                <div class="card rsvp-card">
+                    <form id="rsvp-form">
+                        <div class="form-group">
+                            <label for="input-name">Nama Penerima Langganan (Nama Lengkap)</label>
+                            <input type="text" id="input-name" required placeholder="Masukkan Nama Lengkap Anda">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Paket Kehadiran</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="attendance" value="Hadir" checked required>
+                                    <span class="custom-radio"></span> Hadir di Kursi Penonton
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="attendance" value="Tidak Hadir">
+                                    <span class="custom-radio"></span> Tidak Dapat Hadir
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="guest-count-group">
+                            <label for="input-count">Jumlah Tiket/Pax Tamu</label>
+                            <select id="input-count">
+                                <option value="1">1 Tiket</option>
+                                <option value="2">2 Tiket</option>
+                                <option value="3">3 Tiket</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-wishes">Kirim Review / Ucapan Ulang Tahun &amp; Doa Restu</label>
+                            <textarea id="input-wishes" rows="4" required placeholder="Tulis review/pesan terbaik Anda untuk kedua pemeran utama..."></textarea>
+                        </div>
+
+                        <button type="submit" id="btn-submit-rsvp" class="btn-netflix-submit">
+                            Mulai Berlangganan (Kirim RSVP) <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </form>
+                    
+                    <div id="rsvp-status-message" class="status-msg hide"></div>
+                </div>
+
+                <!-- Live Wishes Feed / Reviews -->
+                <div class="card wishes-card">
+                    <h3>Ulasan &amp; Doa Restu Tamu</h3>
+                    <div class="wishes-divider"></div>
+                    <div id="wishes-container" class="wishes-list">
+                        <!-- Loading state -->
+                        <div class="loading-wishes text-center">
+                            <i class="fa-solid fa-circle-notch fa-spin"></i> Memuat ulasan...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="netflix-footer text-center">
+            <p>Pertanyaan? Hubungi Kami: 0812-3456-7890 (Wedding Organizer)</p>
+            <p class="copyright">&copy; 2026 WEDFLIX Indonesia. Seluruh hak cipta dilindungi undang-undang.</p>
+        </footer>
+
+    </main>
+
+    <!-- Custom JS -->
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

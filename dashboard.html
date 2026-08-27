@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard RSVP - Romeo & Juliet</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <!-- PIN Authentication Overlay -->
+    <div id="pin-overlay" class="pin-overlay">
+        <div class="pin-card text-center">
+            <i class="fa-solid fa-lock lock-icon"></i>
+            <h2>Dashboard Tamu</h2>
+            <p>Masukkan PIN untuk mengakses data kehadiran dan statistik.</p>
+            <form id="pin-form">
+                <input type="password" id="input-pin" placeholder="Masukkan PIN Akses" required autocomplete="off">
+                <button type="submit" class="btn-primary btn-block">Buka Dashboard</button>
+            </form>
+            <p id="pin-error" class="error-msg hide">PIN yang Anda masukkan salah!</p>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Container (Hidden initially) -->
+    <div id="dashboard-container" class="dashboard-wrapper hide">
+        
+        <!-- Header -->
+        <header class="db-header">
+            <div class="db-header-left">
+                <h1>Dashboard RSVP</h1>
+                <p>Pengelolaan Tamu Pernikahan Romeo &amp; Juliet</p>
+            </div>
+            <div class="db-header-right">
+                <button id="btn-logout" class="btn-outline-danger">
+                    <i class="fa-solid fa-sign-out-alt"></i> Keluar
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Overview Cards -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon rsvp"><i class="fa-solid fa-envelope"></i></div>
+                <div class="stat-info">
+                    <h3 id="stat-total-rsvp">0</h3>
+                    <p>Total RSVP Masuk</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon hadir"><i class="fa-solid fa-circle-check"></i></div>
+                <div class="stat-info">
+                    <h3 id="stat-total-hadir">0</h3>
+                    <p>Tamu Hadir (Undangan)</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orang"><i class="fa-solid fa-users"></i></div>
+                <div class="stat-info">
+                    <h3 id="stat-total-pax">0</h3>
+                    <p>Total Pax Kehadiran</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon absen"><i class="fa-solid fa-circle-xmark"></i></div>
+                <div class="stat-info">
+                    <h3 id="stat-total-absen">0</h3>
+                    <p>Tamu Tidak Hadir</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools & Generator Grid -->
+        <section class="tools-grid">
+            
+            <!-- Link Generator -->
+            <div class="card tool-card">
+                <h2><i class="fa-solid fa-link"></i> Pembuat Link Undangan Kustom</h2>
+                <p class="tool-desc">Gunakan ini untuk membuat tautan kustom dengan nama tamu agar otomatis muncul di cover undangan digital.</p>
+                
+                <form id="link-gen-form" class="gen-form">
+                    <div class="form-group">
+                        <label for="gen-name">Nama Tamu</label>
+                        <input type="text" id="gen-name" placeholder="Contoh: Budi Sudarsono & Keluarga" required>
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> Buat Link</button>
+                </form>
+                
+                <div id="link-result-box" class="result-box hide">
+                    <input type="text" id="gen-url-output" readonly>
+                    <button id="btn-copy-link" class="btn-copy" title="Salin Tautan">
+                        <i class="fa-regular fa-copy"></i> Salin
+                    </button>
+                </div>
+                <p id="copy-success" class="copy-success-msg hide"><i class="fa-solid fa-circle-check"></i> Tautan berhasil disalin!</p>
+            </div>
+
+            <!-- Database Info & Actions -->
+            <div class="card tool-card flex-between">
+                <div>
+                    <h2><i class="fa-solid fa-database"></i> Status Database</h2>
+                    <div class="db-status-badge" id="db-source-badge">
+                        <i class="fa-solid fa-circle"></i> <span>Mengecek...</span>
+                    </div>
+                    <p class="tool-desc mt-15">Seluruh data disinkronkan langsung dari Google Sheets Anda secara real-time.</p>
+                </div>
+                <div class="action-buttons-group">
+                    <button id="btn-refresh" class="btn-primary">
+                        <i class="fa-solid fa-arrows-rotate"></i> Segarkan Data
+                    </button>
+                    <button id="btn-export" class="btn-secondary">
+                        <i class="fa-solid fa-file-excel"></i> Ekspor CSV
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP Data Table -->
+        <section class="table-section card">
+            <div class="table-header">
+                <h2>Daftar RSVP &amp; Ucapan Tamu</h2>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="table-search" placeholder="Cari nama tamu...">
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="db-table">
+                    <thead>
+                        <tr>
+                            <th>Waktu Mengisi</th>
+                            <th>Nama Tamu</th>
+                            <th>Status Kehadiran</th>
+                            <th>Jumlah Tamu (Pax)</th>
+                            <th>Ucapan / Doa Restu</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rsvp-table-body">
+                        <!-- Data will be populated here -->
+                        <tr>
+                            <td colspan="5" class="text-center" style="padding: 40px; color: #888;">
+                                <i class="fa-solid fa-circle-notch fa-spin"></i> Memuat data...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Custom JS -->
+    <script src="js/config.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>
